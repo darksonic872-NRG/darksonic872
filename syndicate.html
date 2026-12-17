@@ -9,6 +9,270 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Style autonome : le rendu reste correct même si la feuille CSS du site est en cache. */
+    body.syndicate-page {
+      --syn-bg: #050611;
+      --syn-panel: #11152b;
+      --syn-accent: #f05cff;
+      --syn-blue: #65d8ff;
+      --syn-text: #f5f6ff;
+      --syn-muted: #b6bed6;
+      margin: 0;
+      min-width: 320px;
+      color: var(--syn-text);
+      background: radial-gradient(ellipse at 50% 0%, #17112f 0%, #080a17 38%, #050611 76%);
+      font: 16px/1.65 Inter, Arial, sans-serif;
+    }
+    .syndicate-page *, .syndicate-page *::before, .syndicate-page *::after { box-sizing: border-box; }
+    .syndicate-page a { color: inherit; text-decoration: none; }
+    .syndicate-page a:focus-visible, .syndicate-page button:focus-visible { outline: 3px solid #65d8ff; outline-offset: 4px; }
+
+    /* En-tête repris de DarkSonic872, avec menu mobile autonome. */
+    .syndicate-page .site-header {
+      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(80,137,255,.35);
+      background: rgba(3,4,12,.94); backdrop-filter: blur(18px);
+    }
+    .syndicate-page .wrap { width: min(1320px,calc(100% - 40px)); margin-inline: auto; }
+    .syndicate-page .site-header .nav { min-height: 76px; display: flex; align-items: center; gap: 20px; }
+    .syndicate-page .site-header .brand { display: block; width: 205px; flex: 0 0 auto; }
+    .syndicate-page .site-header .brand img { display: block; width: 100%; height: 54px; object-fit: contain; object-position: left center; }
+    .syndicate-page .site-header .nav-links { display: flex; align-items: center; justify-content: center; gap: 20px; margin-left: auto; }
+    .syndicate-page .site-header .nav-links a {
+      position: relative; padding: 27px 0 24px; color: #f4f5ff; font-weight: 700;
+      font-size: .84rem; text-transform: uppercase; white-space: nowrap;
+    }
+    .syndicate-page .site-header .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 15px; height: 2px;
+      transform: scaleX(0); background: linear-gradient(90deg,#37a7ff,#f05cff);
+      transition: transform .2s ease;
+    }
+    .syndicate-page .site-header .nav-links a:hover::after,
+    .syndicate-page .site-header .nav-links a.active::after { transform: scaleX(1); }
+    .syndicate-page .site-header .nav-links a.active { color: #f05cff; }
+    .syndicate-page .site-header .menu-btn {
+      display: none; margin-left: auto; background: transparent; border: 0; color: #fff;
+      font: 1.8rem Inter,Arial,sans-serif; cursor: pointer; min-width: 44px; min-height: 44px;
+    }
+    .syndicate-page .header-socials:empty { display: none; }
+
+    /* Bannière principale et ambiance néon. */
+    .syndicate-page .syn-content {
+      --syn-accent: #f05cff;
+      --syn-blue: #65d8ff;
+      --syn-panel: #11152b;
+      color: var(--syn-text); background: transparent;
+      font-family: Inter, Arial, sans-serif; font-size: 1rem; line-height: 1.65;
+      padding-bottom: 30px;
+    }
+    .syndicate-page .syn-conteneur { width: min(1120px,calc(100% - 48px)); margin-inline: auto; }
+    .syndicate-page .syn-hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      width: min(1240px,calc(100% - 48px)); margin: 30px auto 0;
+      padding: clamp(44px,6vw,78px) 24px clamp(44px,5vw,68px);
+      border: 1px solid rgba(160,105,255,.57); border-radius: 22px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 0% 50%, rgba(52,164,255,.22), transparent 47%),
+        radial-gradient(ellipse at 100% 25%, rgba(236,53,255,.24), transparent 43%),
+        linear-gradient(155deg,#15162f,#0b0c1a 56%,#1b102d);
+      box-shadow: 0 20px 70px rgba(0,0,0,.4), inset 0 0 55px rgba(119,85,255,.1), 0 0 28px rgba(121,87,255,.12);
+    }
+    .syndicate-page .syn-hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image: linear-gradient(rgba(127,157,255,.10) 1px, transparent 1px),
+                        linear-gradient(90deg,rgba(127,157,255,.10) 1px,transparent 1px);
+      background-size: 42px 42px; opacity: .31;
+      mask-image: radial-gradient(ellipse at center,transparent 18%,#000 82%);
+    }
+    .syndicate-page .syn-hero::after {
+      content: ""; position: absolute; inset: 0; height: auto; z-index: -1;
+      pointer-events: none; border-radius: inherit; box-shadow: none;
+      background:
+        linear-gradient(90deg,#65d8ff,transparent) top left / 28% 2px no-repeat,
+        linear-gradient(90deg,transparent,#f05cff) top right / 28% 2px no-repeat,
+        linear-gradient(0deg,#65d8ff,transparent) bottom left / 2px 26% no-repeat,
+        linear-gradient(0deg,#f05cff,transparent) bottom right / 2px 26% no-repeat,
+        linear-gradient(90deg,#65d8ff,transparent) bottom left / 20% 2px no-repeat,
+        linear-gradient(90deg,transparent,#f05cff) bottom right / 20% 2px no-repeat;
+    }
+    .syndicate-page .syn-hero .syn-hero-inner { position: relative; z-index: 1; width: 100%; max-width: 860px; padding: 0; }
+    .syndicate-page .syn-eyebrow {
+      margin: 0 0 13px; color: #f4a8ff; font-weight: 800; font-size: .83rem;
+      text-transform: uppercase; letter-spacing: .16em;
+    }
+    .syndicate-page .syn-content h1 {
+      margin: 0; font-family: Orbitron,Inter,Arial,sans-serif; font-size: clamp(2.4rem,6.1vw,5.25rem);
+      letter-spacing: -.045em; font-weight: 900; line-height: 1.14; text-transform: uppercase;
+      color: #f7f5ff; background: none;
+      text-shadow: 0 0 32px rgba(150,103,255,.25);
+    }
+    .syndicate-page .syn-content h1 span { color: #f05cff; text-shadow: 0 0 28px rgba(240,92,255,.42); }
+    @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+      .syndicate-page .syn-content h1 {
+        background: linear-gradient(100deg,#ffffff 8%,#f293ff 40%,#d260ff 65%,#74dfff 95%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .syndicate-page .syn-content h1 span { color: inherit; text-shadow: none; }
+    }
+    .syndicate-page .syn-slogan {
+      max-width: 790px; margin: 23px auto 14px; color: #f5f6ff;
+      font-size: clamp(1.15rem,2.4vw,1.52rem); line-height: 1.45; font-weight: 700;
+    }
+    .syndicate-page .syn-intro {
+      max-width: 760px; margin: 0 auto 28px; color: #bec7dc; line-height: 1.75;
+    }
+    .syndicate-page .syn-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .syndicate-page .syn-bouton {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 49px;
+      padding: 12px 24px; border: 1px solid; border-radius: 9px;
+      font: 750 .95rem/1.4 Inter,Arial,sans-serif; white-space: normal; text-align: center;
+      text-decoration: none; transition: transform .2s,box-shadow .2s,border-color .2s;
+    }
+    .syndicate-page .syn-bouton:hover { transform: translateY(-2px); }
+    .syndicate-page .syn-primaire {
+      color: #fff; background: linear-gradient(135deg,#7b2cff,#b52ccb); border-color: #ed80ff;
+      box-shadow: 0 0 24px rgba(220,67,255,.28);
+    }
+    .syndicate-page .syn-primaire:hover { box-shadow: 0 0 30px rgba(231,66,255,.44); }
+    .syndicate-page .syn-secondaire {
+      color: #e7f9ff; background: rgba(9,18,40,.8); border-color: rgba(101,216,255,.65);
+      box-shadow: 0 0 18px rgba(101,216,255,.09);
+    }
+    .syndicate-page .syn-secondaire:hover { box-shadow: 0 0 24px rgba(101,216,255,.24); }
+
+    /* Titres et introductions centrés, blocs à largeur contenue. */
+    .syndicate-page .syn-main { padding-top: 12px; padding-bottom: 0; }
+    .syndicate-page .syn-main > section {
+      padding: 46px 0; border-bottom: 1px solid rgba(120,156,255,.2);
+      scroll-margin-top: 96px; text-align: center;
+    }
+    .syndicate-page .syn-main > section:last-child { border-bottom: 0; }
+    .syndicate-page .syn-content h2 {
+      margin: 0 0 16px; font-family: Orbitron,Inter,Arial,sans-serif;
+      color: #f5f6ff; font-size: clamp(1.3rem,2.6vw,1.95rem); font-weight: 800; line-height: 1.35;
+    }
+    .syndicate-page .syn-main > section > h2::after {
+      content: ""; display: block; width: 76px; height: 2px; margin: 14px auto 0;
+      background: linear-gradient(90deg,#65d8ff,#f05cff); box-shadow: 0 0 12px rgba(196,92,255,.55);
+    }
+    .syndicate-page .syn-lead { max-width: 780px; margin: 0 auto 27px; color: #b6bed6; }
+    .syndicate-page .syn-content h3 { margin: 0 0 13px; font-size: 1.08rem; line-height: 1.4; font-weight: 750; color: #f5f6ff; }
+    .syndicate-page .syn-duo { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .syndicate-page .syn-carte,
+    .syndicate-page .syn-etape,
+    .syndicate-page .syn-regle {
+      min-width: 0; padding: 25px; border: 1px solid rgba(134,157,255,.3); border-radius: 15px;
+      background: linear-gradient(145deg,#151932,#0c1022);
+      box-shadow: 0 12px 32px rgba(0,0,0,.27);
+    }
+    .syndicate-page .syn-carte {
+      position: relative; overflow: hidden; padding: 28px; text-align: center;
+    }
+    .syndicate-page .syn-streamer {
+      border-color: rgba(240,92,255,.6); border-top: 2px solid #f05cff;
+      box-shadow: 0 0 24px rgba(214,49,255,.12);
+      background: radial-gradient(ellipse at 10% 0%,rgba(240,92,255,.1),transparent 58%),linear-gradient(145deg,#17152e,#0c1022);
+    }
+    .syndicate-page .syn-viewer {
+      border-color: rgba(101,216,255,.6); border-top: 2px solid #65d8ff;
+      box-shadow: 0 0 24px rgba(56,196,255,.1);
+      background: radial-gradient(ellipse at 90% 0%,rgba(101,216,255,.1),transparent 58%),linear-gradient(145deg,#151a33,#0c1022);
+    }
+    .syndicate-page .syn-carte h3 {
+      font-family: Orbitron,Inter,Arial,sans-serif; font-size: 1.1rem;
+      color: #f3a5ff; margin: 0 0 20px;
+    }
+    .syndicate-page .syn-viewer h3 { color: #91e6ff; }
+    .syndicate-page .syn-content ul { list-style: none; padding: 0; margin: 0 auto; text-align: left; max-width: 440px; }
+    .syndicate-page .syn-content li {
+      position: relative; padding-left: 22px; margin: 10px 0; color: #e4e6f4;
+    }
+    .syndicate-page .syn-content li::before {
+      content: ""; position: absolute; left: 3px; top: .61em; width: 7px; height: 7px;
+      border: 1px solid #65d8ff; border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 8px rgba(101,216,255,.35);
+    }
+    .syndicate-page .syn-streamer li::before { border-color: #f05cff; box-shadow: 0 0 8px rgba(240,92,255,.35); }
+
+    /* Parcours de candidature et engagements. */
+    .syndicate-page .syn-etapes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .syndicate-page .syn-etape { padding: 25px 20px; border-color: rgba(196,92,255,.35); text-align: center; }
+    .syndicate-page .syn-numero {
+      display: grid; place-items: center; width: 43px; height: 43px; margin: 0 auto 18px;
+      color: #ffe4ff; border: 1px solid #d780ff; border-radius: 11px;
+      font-family: Orbitron,Inter,Arial,sans-serif; font-weight: 800;
+      background: linear-gradient(145deg,rgba(230,73,255,.27),rgba(99,60,205,.18));
+      box-shadow: 0 0 17px rgba(196,92,255,.18);
+    }
+    .syndicate-page .syn-etape p,.syndicate-page .syn-regle p,.syndicate-page .syn-note p {
+      margin: 0; color: #b6bed6; line-height: 1.7; font-size: .96rem;
+    }
+    .syndicate-page .syn-engagements { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .syndicate-page .syn-regles {
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; min-width: 0;
+    }
+    .syndicate-page .syn-regle { padding: 22px 18px; border-top: 2px solid #65d8ff; text-align: center; }
+    .syndicate-page .syn-regle h3 { color: #91e6ff; }
+    .syndicate-page .syn-note {
+      width: min(100%,850px); margin: 0 auto; padding: 27px; text-align: center;
+      border: 1px solid rgba(240,92,255,.44); border-radius: 14px;
+      background: rgba(196,92,255,.075);
+    }
+    .syndicate-page .syn-note h3 { color: #f2bbff; }
+    .syndicate-page .syn-note p + p { margin-top: 14px; }
+    .syndicate-page .syn-citation {
+      color: #f3c6ff; max-width: 850px; margin: 26px auto 0; font-weight: 650; font-size: 1.08rem;
+    }
+
+    /* Dernier appel à rejoindre le Discord. */
+    .syndicate-page .syn-cta {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+      padding: 38px 28px; border: 1px solid rgba(240,92,255,.53); border-radius: 17px;
+      background: radial-gradient(ellipse at 50% 0%,rgba(196,92,255,.18),transparent 70%),linear-gradient(145deg,#15172c,#0d1020);
+      box-shadow: 0 0 26px rgba(214,49,255,.11); text-align: center;
+    }
+    .syndicate-page .syn-cta > div { flex: 0 1 auto; max-width: 730px; min-width: 0; }
+    .syndicate-page .syn-cta h2 { margin: 0 0 14px; }
+    .syndicate-page .syn-cta p { color: #b6bed6; margin: 0; }
+    .syndicate-page .site-footer { border-top: 1px solid rgba(117,100,255,.22); background: rgba(3,4,11,.9); }
+    .syndicate-page .footer-content { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #8f93a9; font-size: .86rem; }
+    .syndicate-page .footer-content span { color: #ff435c; }
+
+    @media (max-width: 1060px) {
+      .syndicate-page .site-header .nav { min-height: 68px; flex-wrap: wrap; gap: 10px; }
+      .syndicate-page .site-header .brand { width: 175px; }
+      .syndicate-page .site-header .menu-btn { display: block; }
+      .syndicate-page .site-header .nav-links {
+        display: none; width: 100%; order: 5; flex-direction: column;
+        align-items: stretch; margin-left: 0; gap: 0; padding-bottom: 12px;
+      }
+      .syndicate-page .site-header .nav-links.open { display: flex; }
+      .syndicate-page .site-header .nav-links a { padding: 12px 4px; }
+      .syndicate-page .site-header .nav-links a::after { bottom: 6px; right: auto; width: 80px; }
+      .syndicate-page .header-socials { display: none; }
+    }
+    @media (max-width: 900px) {
+      .syndicate-page .syn-regles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .syndicate-page .syn-etapes { grid-template-columns: 1fr; }
+      .syndicate-page .syn-etape p { max-width: 540px; margin-inline: auto; }
+    }
+    @media (max-width: 620px) {
+      .syndicate-page .wrap,.syndicate-page .syn-conteneur { width: calc(100% - 26px); }
+      .syndicate-page .syn-hero { width: calc(100% - 26px); margin-top: 17px; padding: 38px 19px; border-radius: 15px; }
+      .syndicate-page .syn-content h1 { font-size: clamp(2rem,8vw,3rem); overflow-wrap: anywhere; }
+      .syndicate-page .syn-duo,.syndicate-page .syn-regles { grid-template-columns: 1fr; }
+      .syndicate-page .syn-carte,.syndicate-page .syn-etape,.syndicate-page .syn-regle,.syndicate-page .syn-note { padding: 21px; }
+      .syndicate-page .syn-main > section { padding: 34px 0; }
+      .syndicate-page .syn-cta { padding: 26px 19px; }
+      .syndicate-page .syn-bouton { width: 100%; }
+      .syndicate-page .footer-content { flex-direction: column; gap: 6px; justify-content: center; padding: 18px 0; text-align: center; }
+      .syndicate-page .footer-content p { margin: 0; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .syndicate-page .syn-bouton,.syndicate-page .site-header .nav-links a::after { transition: none; }
+      .syndicate-page .syn-bouton:hover { transform: none; }
+    }
+  </style>
 </head>
 <body class="syndicate-page">
   <header class="site-header nav-with-syndicate">
